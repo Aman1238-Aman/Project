@@ -38,14 +38,24 @@ export default function NoticeForm({ mode = "create", initialNotice = emptyNotic
       mode === "edit" ? `/api/notices/${initialNotice.id}` : "/api/notices";
     const method = mode === "edit" ? "PUT" : "POST";
 
-    const response = await fetch(endpoint, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values)
-    });
+    let response;
+
+    try {
+      response = await fetch(endpoint, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values)
+      });
+    } catch {
+      setStatus("Could not reach the server. Please try again.");
+      setIsSaving(false);
+      return;
+    }
 
     if (!response.ok) {
-      const result = await response.json().catch(() => ({}));
+      const result = await response.json().catch(async () => ({
+        message: await response.text().catch(() => "")
+      }));
       setErrors(result.errors || {});
       setStatus(result.message || "Please check the form and try again.");
       setIsSaving(false);

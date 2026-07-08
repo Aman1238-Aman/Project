@@ -51,9 +51,11 @@ For quick local UI testing without a database URL, the development server uses a
 ## Vercel deployment
 
 1. Create a free hosted database, for example TiDB Cloud.
-2. Add `DATABASE_URL` in Vercel Project Settings.
-3. Deploy this repository to Vercel.
-4. Run `npm run db:push` locally once against the same hosted database, or use a Vercel build/deploy workflow that runs Prisma schema sync before launch.
+2. Add `DATABASE_URL` in Vercel Project Settings under Environment Variables.
+3. Set the Vercel root directory to `frontend` if this repository contains other folders.
+4. Deploy this repository to Vercel.
+
+The production build runs `prisma db push` before `next build`, so the `Notice` table is synced automatically after `DATABASE_URL` is set.
 
 ## One improvement with more time
 
